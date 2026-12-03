@@ -1,15 +1,14 @@
-# 01 — Author repository and scoped instructions
+# 01: Author repository and scoped instructions
 
-Custom instructions give Copilot durable project guidance, with repository-wide rules for shared
-conventions and scoped rules for particular files. They reduce repeated prompting and help keep
-generated changes aligned with the codebase without burdening every task with unrelated rules.
+Custom instructions give Copilot reusable project guidance. Repository instructions cover shared
+rules; scoped instructions apply to selected files. This keeps unrelated rules out of each request.
 
 **Documentation:** [Custom instructions in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-instructions).
 
 ## Goal and starting workspace
 
 - **Author**, after 00; main-based learner branch with intentional 501.
-- Create durable guidance with correct scope, not a giant task prompt.
+- Put reusable guidance at the right scope. Keep task-specific requests in prompts.
 
 ## Choose your route
 
@@ -19,7 +18,7 @@ Choose **one** way to prepare the three instruction files, not all three. The fi
 
 1. Read `workshop/task-brief.md`, `workshop/approved-contract.md`, and the current `.github/copilot-instructions.md` in your editor before authoring. Keep all existing learner customizations; a tracked file is not permission to replace it. Create missing directories yourself.
 2. Append a clearly separated participant-rules section to `.github/copilot-instructions.md`. Preserve **every** starter safety rule: read the brief/contract first; the deliberate 501; plan until explicit approval; preserve fixture/learner/unrelated work; never log names, query text, query-bearing URLs, or payloads; no publishing/global installation/personal-setting changes/remote resources without approval; and the statement that starter orientation is not Lab 01's answer.
-3. Put cross-cutting rules in that extension: authoritative contract, small approved diffs, one writer, explicit planning/review stop, exact validation and honest evidence. Explain author ownership of canonical skill/package versus consumer ownership of configuration/roles/application work. Keep ordering-before-limit and total-before-limit as shared correctness boundaries, not implementation code.
+3. Put cross-cutting rules in that extension: approved contract, small approved diffs, one writer, explicit planning/review stop, exact validation, and honest evidence. Explain that author owns the source skill/package while consumer owns configuration, roles, and application work. Keep ordering-before-limit and total-before-limit as shared correctness boundaries, not implementation code.
 4. Create `.github/instructions/api.instructions.md`. Its first lines must be YAML frontmatter with exactly `applyTo: "src/api/**/*.ts"`, followed by API rules. Include search-before-ID routing, fullName-only normalization, repeated-parameter/strict-limit validation, ordinal sorting and total before slicing, exact envelopes, immutable fixtures, and bounded route/status logging. These guide API edits without imposing a test harness on production files.
 5. Create `.github/instructions/tests.instructions.md` with exactly `applyTo: "tests/**/*.ts"` in frontmatter. Explain `node:test`, strict assertions, ephemeral loopback server cleanup, exact status/shape, malformed/boundary input, repeatability/immutability/privacy checks, and an independent acceptance case. Distinguish `npm test` regression, `npm run test:search` completion acceptance, and starter-only `npm run test:stub`; never relax acceptance to accept 501.
 6. Review your three files against these requirements and merge existing scoped guidance without adding a second YAML frontmatter block. Keep API/test rules in their respective scopes. Save the initial guidance; client invocations and rule corrections happen in the shared continuation, not while preparing this route.
@@ -171,7 +170,7 @@ Whichever preparation route you completed, do the shared steps below **once**. D
 
 1. Open the author folder and the three instruction files. Check both `applyTo` values exactly and confirm the starter section remains unchanged.
 2. Open `src/api/search.ts`, use the current Chat context/discovery controls, and send the API-file request. Inspect instruction/source indicators exposed by this build.
-3. In a fresh conversation, open `tests/search/search.test.ts` and send the test-file request. Compare which scoped file was actually included, not merely whether answers sound correct.
+3. In a fresh conversation, open `tests/search/search.test.ts` and send the test-file request. Check which scoped file the client included; a plausible answer is not proof.
 4. If discovery is absent or stale, use the available refresh/reload controls. If still unobservable, explicitly read/attach `.github/copilot-instructions.md` and the relevant scoped file before the request; label **manual context equivalent**, not native inclusion.
 5. Perform the trial/correction, reload if needed, and repeat both requests. Record initial and revised source indicators, behavior, and any missing evidence in `.lab-evidence/01-instructions.md`.
 
@@ -230,6 +229,6 @@ Whichever preparation route you completed, do the shared steps below **once**. D
 - `npm run verify:exercise -- --step 01-instructions`; `npm test`.
 - Keep authored diff, rule-scope explanation, and actual client context/behavior evidence; API remains unchanged and 501.
 - Inspect `git diff -- .github` to ensure the extension was appended and all starter/learner safety remains. Compare `git diff -- src tests` with the starting state; this lab authorizes no implementation or test edits.
-- The static exercise check is not a scope-discovery or behavioral test. Save actual command exits, both invocations, and the correction in `.lab-evidence/01-instructions.md`; leave unsupported observations marked not observed.
+- The static exercise check does not test scope discovery or behavior. Save actual command exits, both invocations, and the correction in `.lab-evidence/01-instructions.md`; leave unsupported observations marked not observed.
 - Recovery: remove conflicting rule by your own reviewed edit, reload/reinvoke, retain failed and corrected evidence.
-- Next: [02 — Prompt](02-planning-prompt.md).
+- Next: [02: Prompt](02-planning-prompt.md).

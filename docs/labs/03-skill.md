@@ -1,15 +1,14 @@
-# 03 — Build and exercise a skill
+# 03: Build and exercise a skill
 
-Agent skills package a specialized procedure with supporting instructions and resources that Copilot
-can load when relevant. They make multi-step work repeatable and easier to improve without placing
-the entire procedure in always-on project guidance.
+An agent skill packages a procedure and supporting files that Copilot can load when they fit the
+task. This keeps multi-step guidance reusable without adding it to every request.
 
 **Documentation:** [About agent skills](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/about-agent-skills).
 
 ## Goal and starting workspace
 
 - **Author**, after 02; [optional reviewed prerequisites](#starting-here-with-reviewed-prerequisites) are available if starting here.
-- Canonical source is `.github/skills/api-change-workflow/`, not a copied package directory.
+- Keep the editable skill source in `.github/skills/api-change-workflow/`. Do not edit a packaged copy.
 
 ## Choose your route
 
@@ -17,12 +16,12 @@ Choose **one** way to prepare the two-file skill, not all three. The first-visit
 
 ### Build it yourself
 
-1. Read `workshop/task-brief.md`, `workshop/approved-contract.md`, and your Lab 01–02 artifacts before authoring. In your editor, create the canonical `.github/skills/api-change-workflow/` directory and its `references/` subdirectory if missing; preserve existing learner files.
-2. Create `.github/skills/api-change-workflow/SKILL.md`. Its YAML frontmatter must contain `name: api-change-workflow` and a one-line `description` explaining when to use it: planning, approved implementation, or independent review of a small HTTP API change with contract tests and privacy-safe evidence. Discovery metadata is a selection aid, not evidence that a client loaded the file.
+1. Read `workshop/task-brief.md`, `workshop/approved-contract.md`, and your Labs 01 and 02 artifacts before authoring. In your editor, create `.github/skills/api-change-workflow/` as the editable skill source, with a `references/` subdirectory if needed. Preserve existing learner files.
+2. Create `.github/skills/api-change-workflow/SKILL.md`. Its YAML frontmatter must contain `name: api-change-workflow` and a one-line `description` explaining when to use it: planning, approved implementation, or independent review of a small HTTP API change with contract tests and privacy-safe evidence. Discovery metadata helps select a skill; it does not prove that the client loaded it.
 3. Write **Inputs and boundaries**: read the brief, contract, repository/scoped instructions, and conventions from the **current workspace**; confirm ref, stage, author/consumer, owned files, and existing work. Use workspace-relative code paths for these inputs so a future installed package does not accidentally read author or package-local application files.
 4. Add a Markdown link labelled **review checklist**, targeting `references/review-checklist.md`, from `SKILL.md`. This link deliberately resolves inside the skill bundle. Create `.github/skills/api-change-workflow/references/review-checklist.md`; it is required content, not an optional attachment the client can silently ignore.
 5. Write separate **Plan**, **Implement after approval**, **Independent review**, and **Return evidence and stop** sections. Planning identifies scope/questions/tests/commands and stops for approval. Implementation uses one writer, preserves changes, adds a meaningful case, and runs real acceptance only after approval. Review reports supported file/line/impact/reproduction findings without editing. Evidence states actual ref, source/version where visible, commands/exits, approvals, and unknowns. Naming an implementation stage does not authorize using it in Lab 03.
-6. Put the detailed checklist in the linked file: contract authority; unchanged endpoints/fixtures; routing/fullName semantics; omitted/blank/no-match input; duplicate parameters including duplicate blank q; strict limit boundaries; sorting/total; anchor case; exact response; fixture/repeatability/server-cleanup/privacy; actual checks; and approval/source evidence. This starting checklist already includes duplicate blank q, so do **not** claim adding that same case is an improvement.
+6. Put the detailed checklist in the linked file: contract authority; unchanged endpoints/fixtures; routing/fullName semantics; omitted/blank/no-match input; duplicate parameters including duplicate blank q; strict limit boundaries; sorting/total; anchor case; exact response; fixture/repeatability/server-cleanup/privacy; actual checks; and approval/source evidence. The starting checklist already covers duplicate blank q, so do **not** present it as a new improvement.
 7. Keep this on-demand procedure distinct from persistent instructions and the invocation-time planning prompt. Do not add broad shell preapproval or automatic commit, publish, install, merge, or cloud-task steps. Role text alone cannot enforce read-only permissions when generic shell access remains available.
 8. Review both authored files against these requirements, follow the reference link from the saved `SKILL.md`, and retain one valid frontmatter block when merging. Save the initial procedure and checklist. Invocation, the later unknown-query-key criterion, and reload/reread happen in the shared continuation.
 
@@ -134,7 +133,7 @@ The skill is exactly this two-file tree; the private journal is not packaged:
 
 ### Starting here with reviewed prerequisites
 
-This is an **optional prerequisite shortcut**, not a fourth route or a step to repeat after completing Labs 01–02. If you deliberately start at Lab 03 without those prerequisites, review this shortcut before preparing the skill. It imports the reviewed Lab 01–02 example assets and creates one local checkpoint commit containing only those files:
+This is an **optional prerequisite shortcut**, not a fourth route or a step to repeat after completing Labs 01-02. If you deliberately start at Lab 03 without those prerequisites, review this shortcut before preparing the skill. It imports the reviewed Lab 01-02 example assets and creates one local checkpoint commit containing only those files:
 
 ```sh
 npm run lab:03:bootstrap
@@ -147,10 +146,10 @@ npm run lab:03:bootstrap
 
 ### Shared preparation and evidence
 
-1. Read `workshop/task-brief.md`, `workshop/approved-contract.md`, your Lab 01–02 artifacts, and both prepared skill files. Inspect `git status --short` and `git diff -- src tests` so prior learner work is not mistaken for a change caused by this exercise.
-2. Check frontmatter, the current-workspace input boundaries, the linked reference, and separate planning/approved-implementation/review stages. Record the actual author ref with `git rev-parse HEAD` and the client/build from its version information. No stage name authorizes implementation in this lab.
+1. Read `workshop/task-brief.md`, `workshop/approved-contract.md`, your Lab 01-02 artifacts, and both prepared skill files. Inspect `git status --short` and `git diff -- src tests` so prior learner work is not mistaken for a change caused by this exercise.
+2. Check frontmatter, current-workspace inputs, the linked reference, and separate planning, approved implementation, and review stages. Record the author ref with `git rev-parse HEAD` and the client/build from its version information. Naming a stage does not authorize implementation in this lab.
 3. Create `.lab-evidence/03-skill.md` in your editor using the shared template below, or preserve and update an existing journal. Do not turn unperformed operations into success claims.
-4. Use one [client route](#client-steps) for the common [Try it](#try-it) planning request, review-only request, checklist improvement, and reload/review. The client directions and practice describe the same exercise; do not perform a second full round merely because both mention it. Record source and reference-use evidence, then run [verification](#verify-the-result).
+4. Use one [client route](#client-steps) for the shared [Try it](#try-it) planning request, review-only request, checklist improvement, and reload. The client directions and practice describe the same exercise. Do not repeat the full round because both sections mention it. Record source and reference-use evidence, then run [verification](#verify-the-result).
 
 **File:** `.lab-evidence/03-skill.md` (create; author).
 
@@ -214,16 +213,16 @@ npm run lab:03:bootstrap
 ### Copilot CLI
 
 1. Start the approved CLI from author root and record the current ref/build.
-2. Run `/skills reload`, then `/skills info` in the interactive session. Inspect/select `api-change-workflow` using this build's supported interface and confirm its canonical project source, not a packaged or global duplicate.
+2. Run `/skills reload`, then `/skills info` in the interactive session. Inspect/select `api-change-workflow` using this build's supported interface and confirm its project source, not a packaged or global duplicate.
 3. Send the planning request and then the review-only request, using a fresh bounded conversation for review. Inspect actual source/loading evidence and whether the linked checklist was read.
 4. If discovery is absent or unavailable, explicitly read `.github/skills/api-change-workflow/SKILL.md` and `.github/skills/api-change-workflow/references/review-checklist.md`, or paste their complete bodies. Label **manual walkthrough**, not native skill execution.
-5. Append the criterion to the canonical reference. Run `/skills reload` and `/skills info` again when supported, then repeat review with the addendum; for manual use explicitly reread both files.
+5. Append the criterion to the author source checklist. Run `/skills reload` and `/skills info` again when supported, then repeat review with the addendum; for manual use, reread both files.
 6. Save source, reload operation, before/after observations, command proposals versus real exits, and no-edit evidence in `.lab-evidence/03-skill.md`.
 
 ### Copilot app
 
-1. Open the author project/session and confirm its root/ref. Open or read both canonical skill files before evaluating discovery.
-2. Inspect Customize Skills for the author project if available and confirm the source path. Record the actual build and observed source; this is not a claim about local plugin installation.
+1. Open the author project/session and confirm its root/ref. Open or read both skill source files before checking discovery.
+2. Inspect Customize Skills for the author project if available and confirm the source path. Record the actual build and source shown; this does not prove local plugin installation.
 3. Invoke the planning request and then the review-only request in a fresh bounded conversation. Inspect any actual loading/source/reference evidence.
 4. If discovery or loading cannot be observed, explicitly ask the session to read the exact `SKILL.md` and its `references/review-checklist.md`, or paste both bodies, as a **manual walkthrough**, not a native skill success.
 5. Append the new criterion in author, save, and use the available refresh controls or a fresh author session. Reinspect the source or explicitly reread both files before repeating review with the addendum.
@@ -231,7 +230,7 @@ npm run lab:03:bootstrap
 
 ## Try it
 
-1. Discover/inspect the skill through your client route. Confirm its canonical project source rather than a same-name user/global skill. If discovery is unavailable, explicitly read `.github/skills/api-change-workflow/SKILL.md` **and** its linked reference and label the activity a **manual walkthrough**.
+1. Discover or inspect the skill through your client route. Confirm its project source and rule out a same-name user/global skill. If discovery is unavailable, explicitly read `.github/skills/api-change-workflow/SKILL.md` **and** its linked reference and label the activity a **manual walkthrough**.
 2. Send this **planning request**:
 
    ```text
@@ -245,7 +244,7 @@ npm run lab:03:bootstrap
    ```
 
 4. Inspect stage selection, reference reads, approval stop, and evidence limits. A static validator or a response saying “I used the skill” is not native loading proof. Because this lab is plan/review-only, proposed tests remain unrun unless you run the separate validation yourself.
-5. **Concrete improvement:** compare the starting checklist with the contract's requirement that unrecognized query keys have no effect. That explicit criterion is missing from the starting checklist. Append it to the canonical reference, not a packaged copy:
+5. **Checklist improvement:** compare the starting checklist with the contract's requirement that unrecognized query keys have no effect. That criterion is missing. Add it to the author source, not a packaged copy:
 
 **File:** `.github/skills/api-change-workflow/references/review-checklist.md` (append; author; revision).
 
@@ -256,7 +255,7 @@ npm run lab:03:bootstrap
 6. Reload/refresh the skill using your client route; in a manual walkthrough, explicitly reread both files. Repeat the review-only request with this addendum:
 
    ```text
-   Reread the revised canonical review checklist. Address its new unrecognized-query-key criterion explicitly: identify supporting existing coverage or a coverage gap, and distinguish ignoring unknown keys from accepting duplicate recognized q/limit parameters. Do not invent a passing result or create a test. Keep the review read-only.
+   Reread the revised review checklist. Address its new unrecognized-query-key criterion explicitly: identify supporting existing coverage or a coverage gap, and distinguish ignoring unknown keys from accepting duplicate recognized q/limit parameters. Do not invent a passing result or create a test. Keep the review read-only.
    ```
 
 7. Observe whether the second review cites the revised criterion and evidence for existing coverage or a gap. It may find the coverage already exists; the improvement is checklist completeness, not an invented API defect. If the first review mentioned this requirement without a checklist rule, record that fact instead of claiming an artificial before/after effect. Save actual source/reload evidence and remaining gaps; keep search unchanged at 501.
@@ -265,7 +264,7 @@ npm run lab:03:bootstrap
 
 - `npm run verify:exercise -- --step 03-skill` validates required frontmatter/reference/boundaries.
 - `npm test`; search remains 501. Retain planning/review invocations and changed-rule evidence.
-- Inspect `git diff -- .github/skills/api-change-workflow` and compare `git diff -- src tests` with the starting state. Only the two canonical skill files and private journal belong to this lab's authored work; no API/test implementation is authorized.
+- Inspect `git diff -- .github/skills/api-change-workflow` and compare `git diff -- src tests` with the starting state. Only the two skill source files and private journal belong to this lab's authored work; no API/test implementation is authorized.
 - Save exact exits and observations in `.lab-evidence/03-skill.md`. Static validation cannot prove client discovery, linked-reference use, behavioral change, or read-only tool enforcement.
 - Recovery: fix missing reference/frontmatter, reload and reinvoke; do not equate validator success with discovery.
-- Next: [04 — Plugin](04-plugin.md).
+- Next: [04: Plugin](04-plugin.md).

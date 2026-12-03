@@ -1,10 +1,9 @@
-# 09 — Spec Kit: extend search with a team filter
+# 09: Spec Kit: extend search with a team filter
 
-Spec Kit supports specification-driven development through linked requirements, plans, checklists,
-and implementation tasks. Those artifacts help expose ambiguity before coding and make it possible
-to reconcile the finished change against what was approved. This lab applies that workflow to a
-bounded team-filter extension, with a complete artifact-guided route that does not require
-installing Spec Kit.
+Spec Kit organizes requirements, plans, checklists, and implementation tasks. These artifacts help
+surface unclear requirements before coding and compare the finished change with the approved plan.
+This lab uses them to add a bounded team filter. The artifact-guided route does not require a Spec
+Kit installation.
 
 Reviewing the supplied artifacts is the **recommended path**; if you want to install Spec Kit, follow
 the [detailed steps below, starting with installation](#optional-install-and-run-the-latest-spec-kit).
@@ -30,20 +29,20 @@ Choose **one** way to prepare the fourteen-file working packet; none requires Sp
 
 1. Assemble a consumer-owned packet at `workshop/artifacts/spec-kit-reference/`, using the complete
    bundled sources under `workshop/spec-kit-reference/` and the
-   [exact source-to-destination map](#exact-14-file-source-to-destination-map) as your reference.
+   [14-file source-to-destination map](#exact-14-file-source-to-destination-map).
    Work file by file in the editor; this route does not require the copy tab or the helper.
 2. Create `README.md` with the packet's reference-only and preservation boundaries. Bring over
    `constitution.md`, the unfilled `checkpoint-template.md`, and
    `001-team-filter/provenance.json` unchanged so the original governance, template, and preparation
    provenance remain accurate. Never claim your manual assembly was generator execution.
 3. Assemble `001-team-filter/spec.md` and `contracts/user-search.md` from their complete sources.
-   Preserve FR-001–FR-011, SC-001–SC-005, clarification decisions, exact singleton/normalization/
+   Preserve FR-001-FR-011, SC-001-SC-005, clarification decisions, exact singleton/normalization/
    empty/error behavior, and all compatibility/privacy boundaries. Do not abbreviate the contract.
 4. Assemble `001-team-filter/research.md`, `data-model.md`, `plan.md`, and `quickstart.md` using their
    named sources. Preserve dependency-neutral design, fixture immutability, the filter/sort/total/
    limit sequence, prior solution prerequisites, and exact focused/full test commands.
 5. Assemble `001-team-filter/checklists/requirements.md`, `checklists/api.md`, `tasks.md`, and
-   `analysis.md`. Preserve reference review labels, CHK001–CHK009, the complete unchecked T001–T009
+   `analysis.md`. Preserve reference review labels, CHK001-CHK009, the complete unchecked T001-T009
    entries and dependencies, and FR/SC coverage. Reference findings are not your own approval.
 6. Compare every completed file with its mapped source. Keep deliberate wording changes distinct
    from copied preparation history and retain all required sections; preserve existing learner work
@@ -140,15 +139,15 @@ No file comes from the legacy `examples-v1` Lab 09 payload.
 | `workshop/spec-kit-reference/README.md` | `workshop/artifacts/spec-kit-reference/README.md` | Reference-only and safe-copy boundaries |
 | `workshop/spec-kit-reference/constitution.md` | `workshop/artifacts/spec-kit-reference/constitution.md` | Approval, test-first, fixture, privacy, and scope principles |
 | `workshop/spec-kit-reference/checkpoint-template.md` | `workshop/artifacts/spec-kit-reference/checkpoint-template.md` | Unfilled source template; leave this copy as a template |
-| `workshop/spec-kit-reference/001-team-filter/spec.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/spec.md` | FR-001–FR-011, SC-001–SC-005, and clarification decisions |
+| `workshop/spec-kit-reference/001-team-filter/spec.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/spec.md` | FR-001-FR-011, SC-001-SC-005, and clarification decisions |
 | `workshop/spec-kit-reference/001-team-filter/plan.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/plan.md` | Bounded TypeScript design and constitution checks |
 | `workshop/spec-kit-reference/001-team-filter/research.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/research.md` | Exact-match and compatible ordering decisions |
 | `workshop/spec-kit-reference/001-team-filter/data-model.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/data-model.md` | No new state; normalization, filtering, and pre-limit total |
 | `workshop/spec-kit-reference/001-team-filter/contracts/user-search.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/contracts/user-search.md` | Exact status, shape, dedicated team error, and compatibility |
 | `workshop/spec-kit-reference/001-team-filter/quickstart.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/quickstart.md` | Named red/green commands and expected behavior, not actual results |
-| `workshop/spec-kit-reference/001-team-filter/tasks.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/tasks.md` | T001–T009 order; reconcile already-shipped setup before acting |
+| `workshop/spec-kit-reference/001-team-filter/tasks.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/tasks.md` | T001-T009 order; reconcile already-shipped setup before acting |
 | `workshop/spec-kit-reference/001-team-filter/checklists/requirements.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/checklists/requirements.md` | Reference specification-quality review; checked items are not learner approval |
-| `workshop/spec-kit-reference/001-team-filter/checklists/api.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/checklists/api.md` | Reviewer-owned CHK001–CHK009 pre-implementation gate |
+| `workshop/spec-kit-reference/001-team-filter/checklists/api.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/checklists/api.md` | Reviewer-owned CHK001-CHK009 pre-implementation gate |
 | `workshop/spec-kit-reference/001-team-filter/analysis.md` | `workshop/artifacts/spec-kit-reference/001-team-filter/analysis.md` | Reference coverage/findings to re-evaluate in this workspace |
 | `workshop/spec-kit-reference/001-team-filter/provenance.json` | `workshop/artifacts/spec-kit-reference/001-team-filter/provenance.json` | Preparation version/commands and `learnerEvidence: false` |
 
@@ -223,15 +222,15 @@ Spec Kit walkthrough are not prerequisites when the current consumer already pas
 7. Inspect `001-team-filter/checklists/requirements.md`. Its checked boxes are a reference review,
    not your execution evidence. Ask an independent reviewer to assess
    `001-team-filter/checklists/api.md` against the current spec and addendum using the checklist
-   prompt. A reviewer marks CHK001–CHK009 only after the linked English requirement is complete,
+   prompt. A reviewer marks CHK001-CHK009 only after the linked English requirement is complete,
    clear, consistent, and measurable; a checkbox does not mean code works. Resolve blocking
    findings before requesting implementation approval.
 8. Read `001-team-filter/research.md`, `data-model.md`, `plan.md`, and `quickstart.md` in that order.
    Confirm dependency-neutral design, no fixture changes, and the full prior acceptance gate.
    In this lab the quickstart's mention of 501 is not permission to skip the Lab 07 prerequisite.
    Send the planning prompt to reconcile these inputs with actual source and existing tests.
-9. Review `001-team-filter/tasks.md` and `analysis.md` last. Map FR-001–FR-011 and SC-001–SC-005 to
-   actual tests and T001–T009; do not copy the snapshot's “no blocking findings” conclusion.
+9. Review `001-team-filter/tasks.md` and `analysis.md` last. Map FR-001-FR-011 and SC-001-SC-005 to
+   actual tests and T001-T009; do not copy the snapshot's “no blocking findings” conclusion.
    Record T001 as **already present, inspected** only after checking both scripts, and T002 likewise
    only after reviewing test coverage. Identify any needed test additions separately before editing.
    In particular, inspect whether `team=platform&limit=1` asserts **total 2**: the shipped combined
@@ -239,7 +238,7 @@ Spec Kit walkthrough are not prerequisites when the current consumer already pas
 10. Run `npm run test:team-filter` before source edits. Record expected behavioral failures because
     the completed Lab 07 implementation ignores `team`; some compatibility cases may already pass.
     Unexpected compilation failures are setup problems, and an all-green suite requires checking
-    whether the feature was already implemented—not manufacturing a red result.
+    whether the feature was already implemented, not manufacturing a red result.
 11. Have the human review the reconciled plan, clarification decisions, requirements checklist,
     remaining analysis findings, and red evidence. Record approval in
     `workshop/artifacts/spec-kit-checkpoint.md` and only then send the separate approval message.
@@ -255,7 +254,7 @@ Spec Kit walkthrough are not prerequisites when the current consumer already pas
     Review `git diff` and the captured access-event assertions without saving query values or
     payloads. Reconcile all task/requirement statuses with the final prompt.
 14. Update the learner checkpoint and `.lab-evidence/09-spec-kit.md`. For the artifact-guided
-    route, leave the reference task list intact and record real T001–T009 statuses in the
+    route, leave the reference task list intact and record real T001-T009 statuses in the
     checkpoint. This preserves the complete reference task format checked by static validation;
     unchecked reference boxes are not your final task status. Live generated tasks are reconciled
     in their actual generated location. Declare completion only when evidence supports it.
@@ -382,7 +381,7 @@ Use a fresh Lab 09 context with no inherited Lab 06 implementer selection. The i
 request below is not a way to override a role's narrower scope. If retaining a custom role, review
 and approve its updated Lab 09 scope separately before sending these requests.
 
-1. **Clarification — no edits or implicit decisions.**
+1. **Clarification: no edits or implicit decisions.**
 
    ```text
    Read workshop/task-brief.md, docs/reference/contract.md, and the constitution.md,
@@ -395,7 +394,7 @@ and approve its updated Lab 09 scope separately before sending these requests.
    Read-only: no artifact, source, or test edits; stop for decisions, not implementation.
    ```
 
-2. **Independent requirements review — “unit tests for English.”** Provide the human's
+2. **Independent requirements review: “unit tests for English.”** Provide the human's
    clarification decisions before sending this request.
 
    ```text
@@ -407,7 +406,7 @@ and approve its updated Lab 09 scope separately before sending these requests.
    Do not edit, mark boxes automatically, claim implementation completion, or approve code work.
    ```
 
-3. **Planning — reconcile the snapshot with the existing workspace.**
+3. **Planning: reconcile the snapshot with the existing workspace.**
 
    ```text
    Plan only. Read workshop/artifacts/spec-kit-checkpoint.md and the full working packet
@@ -425,7 +424,7 @@ and approve its updated Lab 09 scope separately before sending these requests.
    Stop for human approval after checklist and analysis review.
    ```
 
-4. **Human approval — only after requirements review, a reconciled plan, and expected red evidence.**
+4. **Human approval: only after requirements review, a reconciled plan, and expected red evidence.**
    If another file is needed, revise the plan first rather than treating this as broad approval.
 
    ```text
@@ -440,7 +439,7 @@ and approve its updated Lab 09 scope separately before sending these requests.
    Stop for a revised plan if any unresolved decision or broader scope is required.
    ```
 
-5. **Implementation — send only after that recorded human approval.**
+5. **Implementation: send only after that recorded human approval.**
 
    ```text
    In this separate Lab 09 session, carry out the recorded human-approved team-filter plan using
@@ -453,7 +452,7 @@ and approve its updated Lab 09 scope separately before sending these requests.
    changed files, and remaining gaps. Do not expand scope or rewrite reference provenance.
    ```
 
-6. **Reconciliation — not a fabricated convergence run.**
+6. **Reconciliation: not a fabricated convergence run.**
 
    ```text
    Review the current diff, actual test results, workshop/artifacts/spec-kit-checkpoint.md,
@@ -573,7 +572,7 @@ task is not automatic authorization. Do not claim sample preparation commands we
 2. Use the packet already prepared by your chosen route. Supply ordinary file context with the exact
    working paths in the clarification request; this is artifact-guided, not a slash-command invocation.
 3. Record reviewed decisions in the checkpoint. Open an independent reviewer context for
-   CHK001–CHK009, then use the planning prompt. Inspect the approval stop and actual edit scope.
+   CHK001-CHK009, then use the planning prompt. Inspect the approval stop and actual edit scope.
 4. Run the focused red command, record human approval, and send the separate implementation
    request. Capture safe exit summaries for focused/full gates and run reconciliation.
 5. Update `.lab-evidence/09-spec-kit.md` with the actual CLI build, command outcomes, and route.

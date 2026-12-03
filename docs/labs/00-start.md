@@ -1,9 +1,8 @@
-# 00 — Start and choose a client
+# 00: Start and choose a client
 
-GitHub Copilot offers AI assistance through clients such as VS Code, the CLI, and the app, with
-capabilities that depend on the client and organizational policy. Choosing a supported client and
-establishing a known local baseline helps you distinguish customization behavior from setup problems,
-including the workshop's intentional 501 search response.
+Copilot features vary across VS Code, the CLI, and the app, and organizational policy may limit
+what each client can do. A local baseline helps separate setup problems from the workshop's
+intentional 501 search response.
 
 **Documentation:** [About GitHub Copilot](https://docs.github.com/en/copilot/get-started/about-github-copilot).
 
@@ -15,10 +14,10 @@ It is not a folder named `author`; do not create or rename a folder for this ste
 
 - Use a learner branch from main in this checkout; no completed customizations loaded.
 - Prove baseline readiness, distinguish intentional 501, and record real client/build.
-- Prerequisites: complete the [canonical local-clone setup](../start.md#start-here), including approved Node **24.20.0** / npm **11.19.0**, baseline and both pinned local release refs.
+- Prerequisites: complete the [local-clone setup](../start.md#start-here), including approved Node **24.20.0** / npm **11.19.0**, baseline and both pinned local release refs.
 - The public source is read-only for learners. Author has the source fetch URL and disabled origin push URL; that Git guard does not prevent API writes, PRs, or cloud-agent tasks. None belongs in this local-only learner route.
 - No consumer yet: Lab 04 creates the fresh named sibling `../workshop-consumer` through `consumer:create`, which removes its origin. Do not clone the bootstrap tag as your author entry point.
-- Approved pairing or explicitly labeled artifact-only participation is acceptable when policy blocks runtime work. No submission does not waive required evidence or checkpoint prerequisites.
+- If policy blocks runtime work, use approved pairing or record the lab as artifact-only. Evidence and checkpoint requirements still apply without a submission.
 
 ## Choose your route
 
@@ -88,7 +87,7 @@ All paths below are relative to the author repository root.
 ### Shared readiness
 
 1. Open the author repository, not an account-notes project. Confirm the root, learner branch, ref, existing changes, and origin fetch/push URLs using the identity commands below and the [start guide](../start.md). If still on main, follow that guide to create a learner branch; do not switch branches over unreviewed work. Do not switch to examples or solution.
-2. Read `workshop/task-brief.md`, `workshop/approved-contract.md`, and its authoritative target `docs/reference/contract.md`. Then inspect `src/api/server.ts`, `src/api/search.ts`, `src/api/users.ts`, `tests/baseline/api.test.ts`, `tests/starter/stub.test.ts`, and `tests/search/search.test.ts`. Identify the unchanged health/list/get routes, frozen fixture, and deliberate search 501 without implementing anything.
+2. Read `workshop/task-brief.md`, `workshop/approved-contract.md`, and `docs/reference/contract.md`. Then inspect `src/api/server.ts`, `src/api/search.ts`, `src/api/users.ts`, `tests/baseline/api.test.ts`, `tests/starter/stub.test.ts`, and `tests/search/search.test.ts`. Identify the unchanged health/list/get routes, frozen fixture, and deliberate search 501 without implementing anything.
 3. Read `standards/api-conventions.json`, `standards/validation-commands.json`, and `workshop/templates/authoring-guide.md`. The templates are inert orientation, not completed customizations.
 4. Create `.lab-evidence/00-start.md` from the shared template below, preserving any existing journal. Obtain the root/ref/tool versions from the terminal and the actual client build from its version/About view. Leave unperformed operations **not run** and unseen behavior **not observed**; record only privacy-safe summaries.
 5. Check Node/npm against the approved versions in `package.json` and the [start guide](../start.md). Run the dependency/preflight/baseline commands individually and complete the [local tag checks](../start.md#verify-the-local-release-refs), followed by `npm run lab:examples:fetch`; record each exit before proceeding. Retain actual setup results already obtained in this same checkout/session. A missing package, unavailable registry, runtime mismatch, or build failure is not the intentional search failure. Use an approved runtime or label the blocked activity artifact-only; do not install globally or change personal settings.
@@ -195,7 +194,7 @@ Create this private file in your editor if absent. If it exists, update actual o
 1. Open author as its own project/session and verify its working directory/ref using the identity commands in an author terminal. Record the app build from the build/About information actually exposed.
 2. Inspect Customize Skills/Plugins/MCP without installing anything, if your build exposes those views. Record policy limits and conflicting names without disabling unrelated entries.
 3. Open/read the checklist and private evidence file, then send the readiness request. If file/context discovery is absent, explicitly ask the session to read those exact paths or paste their privacy-safe content and label **manual context equivalent**.
-4. Inspect available source/context indicators and compare the response with actual command results. Native local plugin consumption remains a future CLI-assisted, unverified bridge—not a setup success claim.
+4. Inspect available source/context indicators and compare the response with actual command results. Any app plugin use through the CLI is an unverified bridge; do not record it as setup success.
 5. Update a real observation, repeat the request in the author session, and record the difference. If the client is unavailable, keep the artifact route and mark both invocations not run.
 
 ## Try it
@@ -240,7 +239,7 @@ Create this private file in your editor if absent. If it exists, update actual o
    Read workshop/artifacts/setup-checklist.md and .lab-evidence/00-start.md in the current author workspace. Do not edit files, run commands, or implement search. Distinguish recorded observations from not-run/not-observed entries. List the smallest remaining readiness checks and explain why baseline green and search acceptance red can coexist. Never infer command success or include names, query text, request URLs, or payloads.
    ```
 
-5. **Revision and second invocation:** fill one previously unobserved entry using an actual check, or correct a misclassified failure after inspecting its real output. Run the same request again. Observe whether the answer now separates that observed check from remaining unknowns; it must not claim everything passed. If nothing new could be checked, record that limitation rather than inventing a difference.
+5. **Revise and ask again:** fill one previously unobserved entry using an actual check, or correct a misclassified failure after inspecting its output. Run the same request again. Check that the answer separates observed results from unknowns and does not claim everything passed. If you could not check anything new, record that limitation.
 
 ## Verify the result
 
@@ -249,4 +248,4 @@ Create this private file in your editor if absent. If it exists, update actual o
 - Save the real outcomes in `.lab-evidence/00-start.md`. A populated template or passing file-presence check proves neither runtime readiness nor client discovery.
 - Search stays 501 until Lab 07; implement only in consumer then. `npm run verify:solution` is the final completion check, not today's starter-only baseline.
 - Recovery: fix dependency/runtime failures before claiming readiness; otherwise label artifact-only.
-- Next: [01 — Instructions](01-instructions.md).
+- Next: [01: Instructions](01-instructions.md).
