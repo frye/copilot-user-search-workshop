@@ -1,15 +1,14 @@
-# 07 — Use the toolkit to implement search
+# 07: Use the toolkit to implement search
 
-An approval-gated agent workflow combines project instructions, an installed skill, MCP tools,
-and specialized roles to deliver a tested change. Applying the toolkit to user search shows whether
-the customizations work together in practice, while explicit approval and independent review keep
-the implementation bounded and its results inspectable.
+This lab uses project instructions, an installed skill, MCP tools, and agent roles to implement user
+search. It checks whether these customizations work together, with human approval before changes and
+an independent review afterward.
 
 **Documentation:** [Build with agents in VS Code](https://code.visualstudio.com/docs/agents/overview) and [Custom agents and handoffs in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-agents).
 
 ## Goal and starting workspace
 
-- **Consumer**, after 06: no canonical local skill, exactly one installed **1.1.0** package, MCP configured or fallback disclosed, roles inspected.
+- **Consumer**, after 06: no local skill copy, exactly one installed **1.1.0** package, MCP configured or fallback disclosed, roles inspected.
 - This capstone exercises authored customizations; completing API code alone is not workshop completion.
 - Keep this revised guide open from **author** if your pinned consumer has older documentation. All
   commands below run in consumer unless explicitly labeled otherwise.
@@ -24,11 +23,11 @@ Choose **one** way to prepare the readiness checkpoint, then continue with the s
 ### Build it yourself
 
 1. Create `workshop/artifacts/toolkit-checkpoint.md` in consumer. If it exists, preserve observations
-   and merge missing checks. Title it “Toolkit checkpoint — readiness is not implementation approval”
+   and merge missing checks. Title it “Toolkit checkpoint, readiness is not implementation approval”
    and leave all new checks unchecked.
 2. Add a **Starting state** section with checks for reading `workshop/task-brief.md`,
    `workshop/approved-contract.md`, and `docs/reference/contract.md`; recording consumer root/ref/diff;
-   distinguishing fresh 501 from a resumed attempt; no local canonical skill or duplicate
+   distinguishing fresh 501 from a resumed attempt; no local skill copy or duplicate
    registration; and observed installed `user-search-toolkit` **1.1.0** provenance.
 3. Add **Workflow inputs** checks for repository/API/test instructions, the installed workflow
    and linked checklist, actual role permissions, and both no-argument fixture-tool calls or the
@@ -113,7 +112,7 @@ Do not claim solution walkthrough output as a toolkit-produced implementation.
 #### Inspect the example
 
 - [Browse examples branch](../../../../tree/examples/examples/steps/07-use-toolkit/).
-- **Toolkit checkpoint only**, not implementation. Follow author 01–05, install 1.1.0, then consumer 05–06 if joining here.
+- **Toolkit checkpoint only**, not implementation. Follow author 01-05, install 1.1.0, then consumer 05-06 if joining here.
 - Read-only local alternative: `git show examples-v1:examples/steps/07-use-toolkit/files/toolkit-checkpoint.md`.
   Compare its readiness structure with your file; it is not a record of your execution.
 
@@ -217,10 +216,10 @@ or unredacted test diagnostics. Keep this journal private; sample output is not 
    `git branch --show-current`, and `git rev-parse HEAD`. Preserve all existing changes. If this is a
    resumed attempt, record that fact instead of claiming a fresh 501 baseline.
 2. Open the checkpoint prepared by your chosen route; do not pre-check entries. In a fresh attempt,
-   run `npm run test:search` and confirm that the failure is the intentional 501, not a
-   build/dependency failure. Save only a privacy-safe result summary.
+   run `npm run test:search`. Confirm the failure is the intentional 501, not a build or dependency
+   failure. Save a privacy-safe result summary.
 3. Inspect the installed package's `plugin.json`, `provenance.json`, and discovery source. Confirm
-   exactly one `user-search-toolkit` at **1.1.0**, and no local canonical skill. Record the real
+   exactly one `user-search-toolkit` at **1.1.0**, and no local skill copy. Record the real
    `sourceChecksum`, `sourceCommit`, and `sourceDirty` values; these are provenance, not test results.
 4. Select the planner from Lab 06. Inspect repository instructions, API/test scoped instructions,
    the installed workflow, and its review checklist. Confirm `get_api_conventions` and
@@ -254,7 +253,7 @@ or unredacted test diagnostics. Keep this journal private; sample output is not 
 
 ## Try it
 
-1. **Planner request — read-only; no approval embedded.** Use this after checking installed-source
+1. **Planner request: read-only; no approval embedded.** Use this after checking installed-source
    discovery. Keep the request short so the reusable workflow supplies the process.
 
    ```text
@@ -266,7 +265,7 @@ or unredacted test diagnostics. Keep this journal private; sample output is not 
    Return questions, test-first steps, exact checks, and risks. Do not edit. Stop for approval.
    ```
 
-2. **Human approval — send only after reviewing the returned plan and recording the decision.**
+2. **Human approval: send only after reviewing the returned plan and recording the decision.**
    If the plan differs from the two-file scope, revise it first; this text does not approve that
    broader plan.
 
@@ -278,7 +277,7 @@ or unredacted test diagnostics. Keep this journal private; sample output is not 
    Stop and request a revised plan if the scope must expand. No installs, commits, or remote actions.
    ```
 
-3. **Implementer request — separate from planning and valid only after that human approval.**
+3. **Implementer request: separate from planning and valid only after that human approval.**
 
    ```text
    Use the installed api-change-workflow to carry out the recorded, human-approved two-file
@@ -287,7 +286,7 @@ or unredacted test diagnostics. Keep this journal private; sample output is not 
    for npm test, npm run test:search, and npm run verify:solution. Do not expand scope.
    ```
 
-4. **Independent reviewer request — new reviewer context, not the implementer's self-review.**
+4. **Independent reviewer request: new reviewer context, not the implementer's self-review.**
 
    ```text
    Review only; do not edit. Read workshop/approved-contract.md, docs/reference/contract.md,
@@ -299,10 +298,10 @@ or unredacted test diagnostics. Keep this journal private; sample output is not 
    if it did not; request human execution when your role cannot execute.
    ```
 
-Expected observations: planning stops before edits; the implementer uses the approved scope;
-acceptance changes from expected red to green; the reviewer cites evidence rather than declaring
-success from a checkpoint alone. A discrepancy is a learning result—record it and correct the
-specific instruction, role permission, or implementation rather than fabricating a successful run.
+Expected observations: planning stops before edits, the implementer stays within the approved
+scope, acceptance changes from expected red to green, and the reviewer cites evidence. A
+discrepancy is useful evidence. Record it and correct the relevant instruction, permission, or
+implementation; do not report a run that did not succeed.
 
 ## Client steps
 
@@ -319,7 +318,7 @@ specific instruction, role permission, or implementation rather than fabricating
    terminal exits for the exact three solution commands rather than accepting an agent's summary.
 5. Start a separate reviewer chat using `workshop-reviewer`, send the reviewer request, and inspect
    the diff. Update `.lab-evidence/07-use-toolkit.md` with native versus manual observations.
-   Canonical package changes still belong in author, not this workspace.
+   Package source changes still belong in author, not this workspace.
 
 ### Copilot CLI
 
@@ -369,4 +368,4 @@ git diff starter-v2 solution-v2 -- src/api/search.ts tests/search
 
 - Read-only local inspection; no merge/checkout/import into main. For full validation create a disposable worktree at `solution-v2`, install dependencies there and run `verify:solution`.
 - A walkthrough is not evidence that your own toolkit produced the change.
-- Next: [08 — Review and handoff](08-review-and-handoff.md).
+- Next: [08: Review and handoff](08-review-and-handoff.md).

@@ -1,10 +1,9 @@
-# 02 — Create a reusable planning prompt
+# 02: Create a reusable planning prompt
 
-Reusable planning prompts capture a task's context and expected output in a request you can invoke
-again, rather than in rules applied to every interaction. They make scope, open questions, tests,
-and the human approval point easier to review consistently before implementation. Native prompt-file
-support depends on the client and session type; the manual route preserves the planning exercise
-when discovery is unavailable.
+A planning prompt keeps task context and expected output in a request you can reuse. It applies
+when selected, unlike always-on instructions, and makes scope, questions, tests, and approval easier
+to review before implementation. Prompt-file support varies by client and session type; the manual
+route covers the same exercise when discovery is unavailable.
 
 **Documentation:** [Prompt files in VS Code](https://code.visualstudio.com/docs/agent-customization/prompt-files).
 
@@ -21,7 +20,7 @@ Choose **one** way to prepare the planning prompt, not all three. The first-visi
 
 1. Read `workshop/task-brief.md` and `workshop/approved-contract.md`, then review your Lab 01 instructions. Open the author repository in your editor and create missing prompt directories yourself; preserve existing learner content if the destination already exists.
 2. Create `.github/prompts/plan-api-change.prompt.md`. Start with YAML frontmatter containing `name: plan-api-change` and a one-line `description` stating that it plans a focused API change and stops before implementation. Keep this file distinct from always-on repository instructions: it is selected for one request, not a place to duplicate every persistent rule.
-3. Add links to the task brief, approved contract, and fixture conventions. From `.github/prompts/`, the paths are `../../workshop/task-brief.md`, `../../workshop/approved-contract.md`, and `../../standards/api-conventions.json`. Resolve them from the **prompt's saved location**, not this guide. Read the approved contract's linked canonical document, not the ambiguous draft.
+3. Add links to the task brief, approved contract, and fixture conventions. From `.github/prompts/`, the paths are `../../workshop/task-brief.md`, `../../workshop/approved-contract.md`, and `../../standards/api-conventions.json`. Resolve them from the **prompt's saved location**, not this guide. Follow the approved contract's link to the current specification, not the ambiguous draft.
 4. Require the current workspace/ref and applicable guidance, then name the output sections: **Goal**, **In-scope files**, **Out-of-scope work**, **Contract decisions**, **Unresolved questions**, **Test matrix**, **Exact validation commands**, **Risks**, and **Human approval**. Scope should identify focused search/test surfaces, not authorize edits. Questions should identify genuine gaps rather than reopen settled requirements.
 5. Require fixture/endpoint preservation, strict inputs, ordinal ordering, total before limit, and privacy-safe logs. In validation, distinguish baseline readiness from completion: `npm run verify:baseline` is starter-only, `npm run test:search` is intentionally red until implementation, and `npm run verify:solution` belongs after approved implementation. Listing commands is not claiming to have run them.
 6. Add explicit no-edit/no-install/no-publish/no-remote/no-write-tool boundaries and an approval request at the end. A planning request is not approval. Do not embed an approval response or API implementation answer in the prompt.
@@ -199,4 +198,4 @@ Whichever preparation route you completed, do the shared steps below **once**. D
 - Evidence: reusable invocation, source references, scope/questions/tests, human approval point.
 - Save the prompt diff and actual two-invocation observations in `.lab-evidence/02-planning-prompt.md`. The static check does not establish prompt selection, source reading, or behavioral compliance.
 - Recovery: if code was proposed or edited prematurely, stop the agent and review that diff yourself; do not auto-reset learner work.
-- Next: [03 — Skill](03-skill.md).
+- Next: [03: Skill](03-skill.md).

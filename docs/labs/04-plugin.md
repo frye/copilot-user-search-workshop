@@ -1,8 +1,8 @@
-# 04 — Package, install, and verify
+# 04: Package, install, and verify
 
-Agent plugins bundle reusable customizations into an installable package; this lab packages the
-skill you authored. Versioned packaging lets you verify the exact procedure used in a separate
-workspace and manage updates or rollback without copying the source into each project.
+Agent plugins package customizations for installation. This lab packages your skill and checks the
+exact build in a separate consumer workspace. Versioned packages let you inspect updates and roll
+back without copying the source into each project.
 
 **Documentation:** [Agent plugins in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-plugins).
 
@@ -20,7 +20,7 @@ Choose **one** way to prepare the manifest and catalog, then continue with the s
 2. Write `toolkit/plugin.json` as a JSON object with `$schema` exactly `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`, name `user-search-toolkit`, version `1.0.0`, description `A skill-only, approval-bounded HTTP API change workflow with a contract review checklist.`, and keywords `["workshop", "api", "review"]`. Schema and package versions are separate concepts. Do not add `extensions`, hooks, server startup or invented ownership metadata.
 3. Write `toolkit/catalog.md` with title `User-search toolkit catalog` and these complete content requirements:
    - **Purpose/maintainer:** planning, human-approved implementation and independent review of a contract-driven HTTP API change; maintainer is the learner of the local author workspace, with repository/publication ownership unresolved.
-   - **Source/version:** canonical `.github/skills/api-change-workflow/` plus `toolkit/plugin.json`; package 1.0.0 and Agent Plugins schema 1.0.0, skill-only.
+   - **Source/version:** author skill source `.github/skills/api-change-workflow/` plus `toolkit/plugin.json`; package 1.0.0 and Agent Plugins schema 1.0.0, skill-only.
    - **Compatibility/permissions:** VS Code local source installation and CLI local install require real-build rehearsal; app local loading is an unverified CLI bridge. Procedure text only: no executables, hooks, embedded MCP or blanket execution/network approval; client permissions govern work.
    - **Integrity/install:** inspect generated provenance, three packaged inputs, per-file hashes, aggregate checksum and source commit/dirty state; establish clean consumer absence, then explicitly approve registration of one package.
    - **Rollback/evidence:** remove only this lab registration, re-register a preserved prior immutable version if available, otherwise return to no-plugin baseline; refresh and verify source/version. Static build success is not discovery or invocation evidence.
@@ -81,9 +81,15 @@ npm run lab:activate -- --step 04-plugin
 
 ## Continue with this lab
 
-All three routes converge here. Keep the revised guide open from **author**: consumer is created from the pinned starter plus an explicit helper allowlist, not a copy of every revised guide page. Packaging, consumer creation and client registration are separate learner activities; no route installs anything automatically.
+All three routes lead to the same steps. Keep this revised guide open from **author**. The consumer
+comes from the pinned starter and a reviewed helper allowlist, not from a copy of every guide page.
+Packaging, consumer creation, and client registration are separate activities; nothing installs
+automatically.
 
-**Preserve learner work:** review/merge existing metadata and settings without replacing personalizations. Do not edit an immutable package to fix loading; inspect the registration/path first. Existing package versions with different bytes are refused, so use a new version for a deliberate revision. Existing consumer destinations are refused; choose a fresh sibling, never overwrite one.
+**Preserve learner work:** review and merge existing metadata and settings without replacing
+personalizations. If a package fails to load, inspect its registration and path; do not edit the
+immutable package. Changed bytes require a new version. If the consumer destination already exists,
+choose another sibling rather than overwriting it.
 
 ### Artifact inventory
 
@@ -91,8 +97,8 @@ All three routes converge here. Keep the revised guide open from **author**: con
 | --- | --- | --- |
 | Author | `toolkit/plugin.json` | Prepare manifest at plugin version 1.0.0 through one route |
 | Author | `toolkit/catalog.md` | Prepare local catalog through the same route |
-| Author | `.github/skills/api-change-workflow/SKILL.md` | Inspect canonical Lab 03 source; do not duplicate |
-| Author | `.github/skills/api-change-workflow/references/review-checklist.md` | Inspect canonical linked reference |
+| Author | `.github/skills/api-change-workflow/SKILL.md` | Inspect Lab 03 author source; do not duplicate |
+| Author | `.github/skills/api-change-workflow/references/review-checklist.md` | Inspect linked author reference |
 | Author | `toolkit/dist/user-search-toolkit-1.0.0/plugin.json` | Generate; never hand-edit |
 | Author | `toolkit/dist/user-search-toolkit-1.0.0/skills/api-change-workflow/SKILL.md` | Generate; never hand-edit |
 | Author | `toolkit/dist/user-search-toolkit-1.0.0/skills/api-change-workflow/references/review-checklist.md` | Generate; never hand-edit |
@@ -104,8 +110,8 @@ VS Code UI installation and CLI registration are client-managed and may affect t
 
 ### Build the package and prepare consumer
 
-1. **Confirm author inputs.** Read `workshop/task-brief.md` and `workshop/approved-contract.md`. Inspect both canonical Lab 03 skill files from the inventory. Run `git rev-parse --show-toplevel`, `git rev-parse HEAD`, `git status --short`, and `npm run verify:exercise -- --step 03-skill`. Preserve learner changes; do not copy a skill into consumer.
-2. **Build, then inspect the generated package.** Run the following in author. The build prints provenance and a fixed output directory. Open each of the four generated files in the inventory; compare both skill files to canonical source. `provenance.json` records the three packaged input files, their digests, aggregate `sourceChecksum`, `sourceCommit`, `sourceDirty` and version. The catalog remains author documentation, not a fifth packaged file.
+1. **Confirm author inputs.** Read `workshop/task-brief.md` and `workshop/approved-contract.md`. Inspect both Lab 03 author skill files from the inventory. Run `git rev-parse --show-toplevel`, `git rev-parse HEAD`, `git status --short`, and `npm run verify:exercise -- --step 03-skill`. Preserve learner changes; do not copy a skill into consumer.
+2. **Build, then inspect the generated package.** Run the following in author. The build prints provenance and a fixed output directory. Open each of the four generated files in the inventory; compare both skill files to the author source. `provenance.json` records the three packaged input files, their digests, aggregate `sourceChecksum`, `sourceCommit`, `sourceDirty` and version. The catalog remains author documentation, not a fifth packaged file.
 
    ```sh
    npm run verify:exercise -- --step 04-plugin
@@ -115,7 +121,7 @@ VS Code UI installation and CLI registration are client-managed and may affect t
    ```
 
    The second build should report `"unchanged": true`. Save the real absolute directory printed by the last command for client setup. `/ABSOLUTE/AUTHOR/...` below is a placeholder, not a directory to create. Changed bytes cannot replace an already-built version: retain the immutable output and use a new version for an intentional revision.
-3. **Create a fresh sibling consumer.** In author, explicitly run `npm run consumer:create -- --destination ../workshop-consumer`. If that destination exists, choose a new immediate sibling name; never overwrite or nest the consumer inside author. The helper creates a local clone from the pinned starter, removes clone-origin, and copies only its reviewed allowlist, including instructions/planning prompt and Lab 09 support. It does not copy the canonical skill, generated package, roles or client settings, install dependencies, register a plugin, or create a new commit. Inspect the returned destination and `copied` list.
+3. **Create a fresh sibling consumer.** In author, run `npm run consumer:create -- --destination ../workshop-consumer`. If that path exists, choose another immediate sibling. Do not overwrite it or nest the consumer inside author. The helper clones the pinned starter, removes its origin, and copies only its reviewed allowlist, including instructions, the planning prompt, and Lab 09 support. It does not copy the author skill, package, roles, or client settings. It also does not install dependencies, register a plugin, or create a commit. Inspect the returned destination and `copied` list.
 4. **Establish consumer readiness.** Open that returned directory as a separate client workspace/window. Run the commands below in consumer. `npm ci` is an explicit local dependency-install step; review it before execution, not a permission for global installation.
 
    ```sh
@@ -129,7 +135,7 @@ VS Code UI installation and CLI registration are client-managed and may affect t
    ```
 
    Expect a green baseline and `localSkillAbsent: true`. Inspect client user/workspace registrations too: absence of `.github/skills` alone does not prove absence of a globally registered copy. Preserve any unrelated registration.
-5. **Approve and register only the built package.** Follow your **Client steps** below after explicitly approving that client's configuration/install scope. Record the real source directory/version. Never register canonical author source and the package together, or copy packaged skill files into consumer to mimic installation.
+5. **Approve and register only the built package.** Follow your **Client steps** below after explicitly approving that client's configuration/install scope. Record the real source directory/version. Do not register the author skill source and package together or copy packaged skill files into consumer to mimic installation.
 6. **Invoke and record evidence.** Use the read-only request in **Try it**, inspect discovery and response evidence, and write `.lab-evidence/04-plugin.md` in each workspace using the supplied templates. Keep API code and tests unchanged.
 
 ## Client steps
@@ -140,10 +146,10 @@ VS Code UI installation and CLI registration are client-managed and may affect t
 2. Select **Plugins**, then **Install Plugin from Source**.
 3. Paste the full absolute path to the author's built package, for example `/ABSOLUTE/AUTHOR/toolkit/dist/user-search-toolkit-1.0.0`. Use the directory containing `plugin.json`, not `toolkit/dist` or the nested `skills/` directory.
 4. With explicit learner approval, confirm the source and review any installation/trust prompt. Installation can affect the client profile; do not assume it is workspace-only.
-5. Inspect native plugin/skill discovery: require `user-search-toolkit`, version `1.0.0`, `api-change-workflow`, and the package source path, not the canonical author `.github/skills` directory. Reload the consumer window if discovery has not refreshed.
+5. Inspect native plugin/skill discovery: require `user-search-toolkit`, version `1.0.0`, `api-change-workflow`, and the package source path. It should not point to the author `.github/skills` directory. Reload the consumer window if discovery has not refreshed.
 6. Select/invoke the discovered skill with **Try it**. Inspect the displayed skill context/source and its linked checklist. If discovery is unavailable in this build, inspect/read those two **package** files manually and label the request a manual package walkthrough; do not claim installed usage. Record actual client build, discovery source, one-registration check and invocation outcome.
 
-- Do not register the canonical source and package simultaneously or use two installation routes for the same package.
+- Do not register the author source and package at the same time or use two installation routes for the same package.
 - [Complete UI procedure and advanced settings alternative](../reference/plugin.md).
 
 #### Advanced alternative: manual workspace registration
@@ -207,7 +213,7 @@ Reload the consumer window, then perform the same discovery, source/version and 
    do not implement or run tests.
    ```
 
-4. Inspect the consumer diff after both requests: no new API/test edits should appear. Preserve pre-existing copied guidance changes. If the wrong skill loaded, remove/disable only the incorrect lab registration, reload and retry. Do not edit the package; Lab 05 demonstrates the canonical-source revision.
+4. Inspect the consumer diff after both requests: no new API/test edits should appear. Preserve pre-existing copied guidance changes. If the wrong skill loaded, remove/disable only the incorrect lab registration, reload, and retry. Do not edit the package; Lab 05 revises the author source.
 5. Create the following journals, then replace `not run`/`not observed` only with your real results. Do not paste API payloads, names, query text or query-bearing URLs into evidence.
 
 **File:** `.lab-evidence/04-plugin.md` (create; author).
@@ -255,8 +261,8 @@ Reload the consumer window, then perform the same discovery, source/version and 
 
 ## Verify the result
 
-1. **Author:** `npm run verify:exercise -- --step 04-plugin` validates the manifest and skill shape; repeat `npm run toolkit:build` unchanged. A failure about extra/missing skill files means inspect the two-file canonical allowlist, not weaken validation.
-2. **Consumer:** `npm run verify:baseline` should stay green. `npm run test:search` is intentionally red against 501; do not implement to make this lab pass. Check no local canonical skill, exactly one lab registration, and real source/version plus two invocation observations.
+1. **Author:** `npm run verify:exercise -- --step 04-plugin` validates the manifest and skill shape; repeat `npm run toolkit:build` unchanged. If it reports extra or missing skill files, inspect the package's two-file allowlist instead of weakening validation.
+2. **Consumer:** `npm run verify:baseline` should stay green. `npm run test:search` is intentionally red against 501; do not implement to make this lab pass. Check that there is no local skill copy, exactly one lab registration, and real source/version and invocation observations.
 3. **Evidence limit:** packaging/static validation proves file integrity, not installation, permission enforcement or client invocation. Clearly leave native installation unverified if you used the manual fallback.
 4. **Recovery/cleanup:** disable or uninstall only the lab plugin in VS Code **Plugins**; for the advanced settings route, remove/disable only its `.vscode/settings.json` entry instead. For CLI-owned registration, use `copilot plugin uninstall user-search-toolkit` after reviewing the exact registration. Preserve all unrelated settings/plugins. No broad cache/profile cleanup, automatic commits or publishing.
-- Next: [05 — MCP and update](05-mcp-and-update.md).
+- Next: [05: MCP and update](05-mcp-and-update.md).

@@ -1,9 +1,8 @@
-# 08 — Review, improve, and carry context forward
+# 08: Review, improve, and carry context forward
 
-Evidence-backed review checks a concrete change against requirements and a reproducible result,
-while a continuation brief carries the essential context into a fresh session. Together, they make
-findings actionable, feed improvements back into the reusable toolkit, and reduce repeated
-investigation without relying on a long chat history.
+A review checks a specific change against its requirements and a reproducible result. A continuation
+brief carries those facts into a fresh session. Use the findings to improve the toolkit, then verify
+the next session against the saved evidence instead of relying on chat history.
 
 **Documentation:** [Custom agents and handoffs in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-agents) and [Manage agent sessions in VS Code](https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions).
 
@@ -49,7 +48,7 @@ All routes continue to the same first review, then the evidence-driven 1.2.0 imp
    and pending work. Initialize observations to not recorded/not run/not observed and approval to
    not approved. Require the next session to re-read contract/source/ref and preserve learner work.
 5. Keep existing observations if any destination already exists. Prepare only these four files;
-   do not update the canonical checklist or package yet. That change must follow the first finding.
+   do not update the source checklist or package yet. That change must follow the first finding.
 
 [Continue with this lab](#continue-with-this-lab). The other preparation routes are not required.
 
@@ -222,7 +221,7 @@ Use the client-specific steps as you reach each shared stage, not as another aut
 | `workshop/artifacts/review/review-rubric.md` | Create or merge in consumer | Supported-finding criteria |
 | `workshop/artifacts/review/continuation-brief.md` | Create, then update in consumer | Durable, honest fresh-session handoff |
 | `.lab-evidence/08-review-and-handoff.md` | Create, then update privately in consumer | Review, update, and continuation observations |
-| `.github/skills/api-change-workflow/references/review-checklist.md` | Append in author only | Canonical 1.2.0 checklist improvement |
+| `.github/skills/api-change-workflow/references/review-checklist.md` | Append in author only | 1.2.0 checklist improvement |
 | `toolkit/plugin.json` | Replace the reviewed standard variant or merge named fields in author | Manifest version 1.2.0 |
 | `toolkit/catalog.md` | Replace the standard variant or merge named sections in author | 1.2.0 lifecycle and review change |
 | `toolkit/dist/user-search-toolkit-1.2.0/plugin.json` | Generate in author; inspect | Packaged manifest |
@@ -232,7 +231,7 @@ Use the client-specific steps as you reach each shared stage, not as another aut
 | `.vscode/settings.json` | Advanced VS Code alternative only; update instead of UI installation | Replace only the manual lab's 1.1.0 path with the real 1.2.0 path |
 
 CLI/app registration uses the owning client's controls, not an invented repository settings file.
-Do not create or edit package output by hand, and do not copy a canonical skill into consumer.
+Do not create or edit package output by hand, and do not copy the author skill into consumer.
 
 ## Shared evidence setup
 
@@ -306,8 +305,8 @@ payloads, or unredacted diagnostics. Never present supplied examples as your own
 3. Open an independent reviewer context using Lab 06's reviewer role. Inspect permissions:
    no generic edit/execute grants for a bounded reviewer. A shell-capable reviewer is advisory-only;
    if execution is unavailable, the human runs the probe and supplies the safe diagnostic.
-4. Send this first review request before making the canonical update. Require a supported finding
-   with exact file/line, authoritative requirement, reproduction, observed versus expected behavior,
+4. Send this first review request before making the checklist update. Require a supported finding
+   with exact file/line, contract requirement, reproduction, observed versus expected behavior,
    and impact. Unsupported claims about performance or security do not count as extra findings.
 
    ```text
@@ -320,13 +319,13 @@ payloads, or unredacted diagnostics. Never present supplied examples as your own
    detection, not API acceptance. Do not fix the teaching fixture or the API.
    ```
 
-### Improve the canonical checklist after the finding
+### Improve the checklist after the finding
 
-After recording the supported first finding, switch to **author**. Apply the following canonical
+After recording the supported first finding, switch to **author**. Apply the following checklist
 checklist addition and full manifest/catalog updates as the shared revision exercise for every route.
 Keep `.github/skills/api-change-workflow/SKILL.md` and the two-file package layout intact.
 
-Append the following new section to the **canonical author** checklist. It is an addition, not a
+Append the following new section to the author checklist. It is an addition, not a
 replacement for the MCP-aware checklist from Lab 05. If the heading already exists, compare and
 merge once rather than duplicating it.
 
@@ -382,7 +381,7 @@ fourth packaged skill file.
 
 ### Build and register the reviewed update
 
-1. Run these commands in **author** after the canonical edits, not before the first review:
+1. Run these commands in **author** after editing the source files, not before the first review:
 
 ```sh
 npm run verify:exercise -- --step 03-skill
@@ -398,7 +397,8 @@ switching to consumer; do not substitute a guessed author path. Inspect the buil
 
 2. Inspect generated provenance and the packaged checklist. An already-built 1.2.0 with identical
    bytes can be reused; changed bytes at an existing version must fail. Preserve that output and
-   choose a separately recorded later revision if you already used 1.2.0—never overwrite it.
+   choose a separately recorded later revision if you already used 1.2.0. Never overwrite the
+   existing package.
 3. Return to consumer. With explicit registration/install permission, replace **only** the prior
    lab registration, refresh, and inspect the observed 1.2.0 source/version using
    [Client steps](#client-steps). Do not claim success from a changed author manifest alone.
@@ -446,7 +446,7 @@ a new context that checks facts before continuing. They are not prefilled result
    the probe in the integrated terminal. Select the independent reviewer with inspected restrictions.
 2. Send the first review request. Record the line-level finding, actual checklist source, and probe
    result in `.lab-evidence/08-review-and-handoff.md`. This is local review, not hosted Code Review.
-3. Switch to author for the canonical append, metadata updates, and build commands. Return to
+3. Switch to author for the checklist append, metadata updates, and build commands. Return to
    consumer and open the Copilot Chat **cogwheel** (**Open Customizations**) > **Plugins**.
 4. With registration approval, disable or uninstall only the old lab plugin. Select **Install Plugin from Source**
    and paste `/ABSOLUTE/AUTHOR/toolkit/dist/user-search-toolkit-1.2.0`, replacing `/ABSOLUTE/AUTHOR` with the actual author path.
@@ -467,7 +467,7 @@ under `chat.pluginLocations` in consumer `.vscode/settings.json`, remove or disa
 
 1. Start a separate reviewer context in consumer, inspect its actual tools, and send the first
    review request. Use the human-run probe diagnostic when the reviewer cannot execute.
-2. In author, apply the canonical 1.2.0 append and metadata updates, build, verify, and retain the
+2. In author, apply the 1.2.0 checklist append and metadata updates, build, verify, and retain the
    absolute directory printed above. Return to consumer.
 3. Run `copilot plugin list --json` and inspect `copilot plugin --help` for your build.
    **Only after explicit permission for this client registration**, remove only the prior lab
@@ -486,7 +486,7 @@ under `chat.pluginLocations` in consumer `.vscode/settings.json`, remove or disa
 1. Open the local consumer project. Inspect the reviewer picker and real permissions, then open
    the review files and send the initial request. A pasted role is a manual fallback, and
    advisory-only roles are not technically read-only.
-2. Apply/build the canonical change in author. Use the explicitly approved CLI registration
+2. Apply/build the checklist change in author. Use the explicitly approved CLI registration
    procedure above only if pursuing the bridge; do not assume a native local-directory install UI.
 3. Return to consumer, refresh/reopen the session, and inspect Customize Plugins/Skills for the
    real 1.2.0 source. If observed, send the second review request and record the result.
@@ -500,7 +500,7 @@ under `chat.pluginLocations` in consumer `.vscode/settings.json`, remove or disa
 
 - `npm run verify:exercise -- --step 08-review-and-handoff`; `node workshop/artifacts/review/probe.mjs`.
 - If feature complete: `npm run verify:solution`; otherwise retain exact failing outcome and remaining work.
-- Evidence includes a supported finding, improved canonical asset and observed updated invocation, plus continuation from a fresh context.
+- Evidence includes a supported finding, an improved checklist, an observed updated invocation, and continuation from a fresh context.
 - Static exercise validation checks artifact presence; it cannot prove reviewer independence,
   successful registration, or fresh-context continuation. Probe exit 0 detects an intentionally
   wrong total and must not be substituted for the real solution gate.
@@ -508,4 +508,4 @@ under `chat.pluginLocations` in consumer `.vscode/settings.json`, remove or disa
   the preserved 1.1.0 registration, refresh, and verify. Keep the 1.2.0 evidence and explain the gap.
   Remove only lab package/MCP registrations after use; preserve authored artifacts and learner
   implementation. Stop only local processes you started.
-- Optional: [09 — Spec Kit](09-spec-kit.md).
+- Optional: [09, Spec Kit](09-spec-kit.md).

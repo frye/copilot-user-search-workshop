@@ -1,9 +1,8 @@
-# 06 — Author bounded roles
+# 06: Author bounded roles
 
-Custom agents define specialized responsibilities, guidance, and tool access for roles such as
-planner, implementer, and reviewer. Separating those roles makes ownership and human handoffs
-clearer, reducing the risk that planning or review silently becomes implementation. The boundary
-is only technically enforced when the client's actual tool permissions support it.
+Custom agents assign responsibilities, guidance, and tool access to roles such as planner,
+implementer, and reviewer. Separate roles make handoffs clearer. Their restrictions work only when
+the client's actual permissions enforce them.
 
 **Documentation:** [Custom agents and handoffs in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-agents).
 
@@ -17,11 +16,11 @@ Choose **one** route to prepare your client's three role files, then continue wi
 
 ### Build it yourself
 
-1. In **consumer**, create `.github/agents/` if absent. Prepare exactly `.github/agents/workshop-planner.agent.md`, `.github/agents/workshop-implementer.agent.md`, and `.github/agents/workshop-reviewer.agent.md`. Preserve existing role personalizations; do not create parallel variant files or copy the canonical skill into consumer.
+1. In **consumer**, create `.github/agents/` if absent. Prepare exactly `.github/agents/workshop-planner.agent.md`, `.github/agents/workshop-implementer.agent.md`, and `.github/agents/workshop-reviewer.agent.md`. Preserve existing role personalizations; do not create parallel variant files or copy the author skill into consumer.
 2. **Write client-appropriate frontmatter.** Enclose it in `---` lines, begin with `name:` matching the role filename without `.agent.md`, then a single-line `description:` stating its responsibility and approval/read-only limitation. For CLI or VS Code, planner/reviewer use the single-line JSON candidate list `tools: ["read", "search"]`; implementer uses `tools: ["read", "search", "edit", "execute"]`. For app, omit `tools:` and make the description/body explicitly **advisory-only**: tool IDs and default permissions are unverified, omitted tools do not disable shell/write access, and actual grants require inspection. Never invent MCP namespaces or wildcard grants.
 3. **Write shared inputs and boundaries in each body.** Require the supplied current consumer ref/diff, `workshop/task-brief.md`, `workshop/approved-contract.md`, applicable repository/scoped instructions, installed `api-change-workflow` and linked checklist, with actual package source/version. For app, a CLI bridge registration alone is not app discovery; label a manual package walkthrough if needed. Request `get_api_conventions` and `get_validation_commands` with `{}` only when exact discovered role identifiers are permitted. Otherwise read `standards/api-conventions.json` and `standards/validation-commands.json` and label **file-based fallback; no MCP invocation observed**; never invent results.
 4. **Complete the planner body.** Output scope, requirements/questions, focused files, tests, privacy risks, source/version evidence and a human approval checkpoint. Own no writable files and prohibit implementation, shell execution, installs, package edits, commits, publishing or automatic delegation. State that Lab 06/role selection is not approval; hand off reviewed current ref/plan/scope to one implementer only after explicit human Lab 07 approval. Actual shell/write grants mean advisory-only, not enforced read-only.
-5. **Complete the implementer body.** Stop without explicit human Lab 07 approval of current consumer ref and scope; acknowledge Lab 06 rehearsal without edits or execution. After real approval, one writer owns only `src/api/search.ts` and `tests/search/search.test.ts`; stop for wider scope. Preserve fixtures, baseline endpoints and learner work; prohibit logs containing names, query text, query-bearing URLs or payloads. Require a meaningful independent acceptance case and actual `npm test`, `npm run test:search`, `npm run verify:solution` commands/exits without weakening tests. Prohibit installs, global settings, author/package edits, canonical consumer copies, commits, pushes, PRs, publishing/cloud work. Return approval/ref, files, narrow diff summary, provenance, results and risks, then stop for independent review. Tool access is not a path sandbox.
+5. **Complete the implementer body.** Stop without explicit human Lab 07 approval of current consumer ref and scope; acknowledge Lab 06 rehearsal without edits or execution. After real approval, one writer owns only `src/api/search.ts` and `tests/search/search.test.ts`; stop for wider scope. Preserve fixtures, baseline endpoints and learner work; prohibit logs containing names, query text, query-bearing URLs or payloads. Require a meaningful independent acceptance case and actual `npm test`, `npm run test:search`, `npm run verify:solution` commands/exits without weakening tests. Prohibit installs, global settings, author/package edits, local consumer skill copies, commits, pushes, PRs, publishing/cloud work. Return approval/ref, files, narrow diff summary, provenance, results and risks, then stop for independent review. Tool access is not a path sandbox.
 6. **Complete the reviewer body.** Own no writable files; prohibit fixing, generic execution, installs, package changes, commits or publishing. Require independent inspection and only supported file/line/requirement/defect/impact/reproduction findings. Check ordering/total before limit, strict/repeated inputs, unchanged fixtures/endpoints and bounded privacy-safe logs. Separate actual/supplied test output from recommendations. In Lab 06 review the plan/rehearsal; intentional 501 is not a new regression. Return supported findings or none, evidence limits and a human handoff. Actual shell/write access makes boundaries advisory; local agent review is not hosted Copilot Code Review.
 7. Save only the selected client set. Leave real MCP identifier discovery, any tool-list revision, client loading and permission checks to the common steps; written frontmatter is not proof of enforcement.
 
@@ -256,9 +255,13 @@ npm run lab:activate -- --step 06-agent-roles --workspace consumer --client cli
 
 ## Continue with this lab
 
-All three routes converge here. Keep the revised guide open from author because consumer's pinned starter may contain older lab prose. Author's canonical skill and package remain unchanged; consumer uses installed 1.1.0, never a copied local canonical skill.
+All three routes converge here. Keep the revised guide open from author because consumer's pinned starter may contain older lab prose. The author skill source and package remain unchanged; consumer uses installed 1.1.0, never a local skill copy.
 
-**Shared safeguards:** choose one set of three role files for the actual client; variants have the same destinations and must not be concatenated or installed together. Preserve existing role/tool personalizations with a reviewed merge. Changing clients requires comparing the same three destinations, not force-overwriting them. Roles describe responsibilities; only inspected, supported permissions can enforce restrictions. A shell can write files regardless of a “read-only” sentence.
+**Shared safeguards:** choose one set of three role files for the client you use. Variants share the
+same destinations, so do not combine or install multiple sets. Merge existing role and tool
+personalizations after review. When changing clients, compare the same three files instead of
+overwriting them. Role text describes responsibilities; only verified client permissions can
+enforce restrictions. A shell can write files even when its instructions say “read-only.”
 
 ### Artifact inventory
 
@@ -273,7 +276,7 @@ All three routes converge here. Keep the revised guide open from author because 
 
 ### Establish consumer context
 
-1. Read `workshop/task-brief.md`, `workshop/approved-contract.md`, applicable repository/scoped instructions, and the installed skill/checklist. In your own terminal run `git rev-parse --show-toplevel`, `git rev-parse HEAD`, and `git status --short`. Keep the actual root/ref and current diff available to the roles; do not grant a planner shell merely to obtain Git metadata. Confirm observed package source/version 1.1.0 or record the manual package walkthrough limitation.
+1. Read `workshop/task-brief.md`, `workshop/approved-contract.md`, applicable repository/scoped instructions, and the installed skill/checklist. In your terminal, run `git rev-parse --show-toplevel`, `git rev-parse HEAD`, and `git status --short`. Give the roles the actual root/ref and current diff; do not grant a planner shell just to get Git metadata. Confirm package source/version 1.1.0 or record that you used a manual package walkthrough.
 2. Inspect the three files prepared by your chosen route. Select the matching **Client steps** below for native discovery or the manual fallback. All routes need the same effective-grant inspection; neither import nor frontmatter proves runtime enforcement.
 3. During that client setup, apply the exact-tool procedure and permission gate below before any **Try it** request.
 
@@ -405,4 +408,4 @@ All three routes converge here. Keep the revised guide open from author because 
 2. Check role source, effective tool lists, package/tool source/version, planning output, **non-approval** rehearsal, independent reviewer outcome and no new API/test writes in `.lab-evidence/06-agent-roles.md`. Static role presence alone does not establish native loading, tool permissions or invocation.
 3. Search remains intentional 501; full search acceptance is not expected green in Lab 06. No need to “fix” API code or weaken tests to finish a role exercise.
 4. Recovery: stop/cancel on unexpected writes or permissions, inspect the diff without reverting unrelated learner work, revise only the selected role/control, reload and recheck. If unsupported, use separate manual advisory sessions and record the gap. Do not grant wildcard tools, publish or automatically delegate.
-- Next: [07 — Use toolkit](07-use-toolkit.md).
+- Next: [07: Use toolkit](07-use-toolkit.md).

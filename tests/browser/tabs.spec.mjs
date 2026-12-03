@@ -51,7 +51,7 @@ test('no JavaScript exposes every client instruction, and assets work at reposit
 test('SPA navigation enhances the next lab once and links with client anchors work', async ({ page }) => {
   await page.goto('labs/03-skill.html#copilot-cli');
   await expect(page.getByRole('tab', { name: 'Copilot CLI', exact: true })).toHaveAttribute('aria-selected', 'true');
-  await page.locator('.vp-doc').getByRole('link', { name: '04 — Plugin', exact: true }).click();
+  await page.locator('.vp-doc').getByRole('link', { name: '04: Plugin', exact: true }).click();
   await expect(page.getByRole('tablist')).toHaveCount(2);
   await expect(page.getByRole('tab', { name: 'Copilot CLI', exact: true })).toHaveAttribute('aria-selected', 'true');
 });
@@ -125,7 +125,7 @@ test('route and client choices persist independently across lab links, sidebar, 
   await page.goto('labs/01-instructions.html');
   await page.locator('#route-tab-copy').click();
   await page.locator('#client-tab-cli').click();
-  await page.locator('.vp-doc').getByRole('link', { name: '02 — Prompt', exact: true }).click();
+  await page.locator('.vp-doc').getByRole('link', { name: '02: Prompt', exact: true }).click();
   await expect(page).toHaveURL(/02-planning-prompt\.html/);
   await expectRoute(page, 'copy');
   await expect(page.locator('#client-tab-cli')).toHaveAttribute('aria-selected', 'true');
@@ -258,7 +258,7 @@ test('storage denial is disclosed without breaking route choice or SPA navigatio
   await page.locator('#route-tab-copy').click();
   await page.reload();
   await expectRoute(page, 'copy');
-  await page.locator('.vp-doc').getByRole('link', { name: '02 — Prompt', exact: true }).click();
+  await page.locator('.vp-doc').getByRole('link', { name: '02: Prompt', exact: true }).click();
   await expectRoute(page, 'copy');
   await expect(page.locator('[data-route-tabs] [role="status"]')).toBeVisible();
 });
